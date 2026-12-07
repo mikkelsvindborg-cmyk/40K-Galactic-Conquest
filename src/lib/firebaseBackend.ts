@@ -78,7 +78,7 @@ export function createFirebaseBackend(config: FirebaseWebConfig): Backend {
       const ref = doc(campaigns);
       const batch = writeBatch(db);
       batch.set(ref, { name, ownerEmail: email, memberEmails: [email], createdAt: serverTimestamp() });
-      batch.set(doc(ref, 'world', 'config'), { world, factionIds: world.factions.map((f) => f.id) });
+      batch.set(doc(ref, 'world', 'config'), { world: packWorld(world), factionIds: world.factions.map((f) => f.id) });
       batch.set(doc(ref, 'meta', 'counters'), { battles: 0 });
       await batch.commit();
       return ref.id;
@@ -88,7 +88,7 @@ export function createFirebaseBackend(config: FirebaseWebConfig): Backend {
       const ref = doc(campaigns, id);
       const stops = [
         onSnapshot(ref, (s) => h.onMeta(s.exists() ? toMeta(s.id, s.data()) : null), (e) => h.onError(msg(e))),
-        onSnapshot(doc(ref, 'world', 'config'), (s) => h.onWorld(s.exists() ? (s.data().world as WorldConfig) : null), (e) => h.onError(msg(e))),
+        onSnapshot(doc(ref, 'world', 'config'), (s) => h.onWorld(s.exists() ? unpackWorld(s.data().world) : null), (e) => h.onError(msg(e))),
         onSnapshot(
           query(collection(ref, 'battles'), orderBy('id')),
           (snap) => h.onBattles(snap.docs.map((d) => toRecord(d.data({ serverTimestamps: 'estimate' })))),
