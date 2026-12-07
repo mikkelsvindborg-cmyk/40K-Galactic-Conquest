@@ -20,6 +20,12 @@ export function firebaseConfigFromEnv(env: Record<string, string | undefined> = 
     storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET, messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   };
 }
+// Firestore cannot store arrays inside arrays, so lanes are saved as {a, b} objects.
+const packWorld = (w: WorldConfig) => ({ ...w, lanes: w.lanes.map(([a, b]) => ({ a, b })) });
+const unpackWorld = (d: DocumentData): WorldConfig => ({
+  ...(d as WorldConfig),
+  lanes: ((d.lanes ?? []) as ({ a: string; b: string } | [string, string])[]).map((l) => (Array.isArray(l) ? l : [l.a, l.b] as [string, string])),
+});
 
 const iso = (v: unknown): string => (v instanceof Timestamp ? v.toDate().toISOString() : typeof v === 'string' ? v : new Date().toISOString());
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
