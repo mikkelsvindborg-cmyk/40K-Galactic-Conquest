@@ -1,0 +1,530 @@
+{
+  "sector": {
+    "name": "Ultramar",
+    "tagline": "Five powers. One realm. Every world contested.",
+    "description": "The realm of Ultramar, ringed by its great worlds and anchored on Macragge at its heart. Five powers have landed on its worlds, and every region, from the fortress-academies to the polar defence zones, is now a battlefield."
+  },
+  "pointsOptions": [
+    500,
+    750,
+    1000,
+    1500,
+    2000
+  ],
+  "factions": [
+    {
+      "id": "necrons",
+      "name": "Necrons",
+      "shortName": "Necrons",
+      "subtitle": "The Awakened Dynasties",
+      "color": "#3ddc84",
+      "emblem": "necron-ankh",
+      "homePlanetId": "calth"
+    },
+    {
+      "id": "aeldari",
+      "name": "Aeldari",
+      "shortName": "Aeldari",
+      "subtitle": "Wanderers of the Webway",
+      "color": "#a66bff",
+      "emblem": "aeldari-gem",
+      "homePlanetId": "talassar"
+    },
+    {
+      "id": "votann",
+      "name": "Leagues of Votann",
+      "shortName": "Votann",
+      "subtitle": "Kin of the Deep Holds",
+      "color": "#ff9d2e",
+      "emblem": "votann-cog",
+      "homePlanetId": "konor"
+    },
+    {
+      "id": "tyranids",
+      "name": "Tyranids",
+      "shortName": "Tyranids",
+      "subtitle": "The Endless Swarm",
+      "color": "#ff3d5a",
+      "emblem": "tyranid-claw",
+      "homePlanetId": "iax"
+    },
+    {
+      "id": "spacemarines",
+      "name": "Space Marines",
+      "shortName": "Marines",
+      "subtitle": "Chapter to be determined",
+      "color": "#3b82ff",
+      "emblem": "marine-shield",
+      "homePlanetId": "parmenio"
+    }
+  ],
+  "planets": [
+    {
+      "id": "calth",
+      "name": "Calth",
+      "system": "Ultramar",
+      "description": "A world of cavern-cities and shipyards, its surface scarred and its underground holdfasts still defended.",
+      "x": 800,
+      "y": 140,
+      "radius": 68,
+      "territories": [
+        {
+          "id": "cal-01",
+          "code": "CAL-01",
+          "name": "Underground Cities",
+          "owner": "necrons"
+        },
+        {
+          "id": "cal-02",
+          "code": "CAL-02",
+          "name": "Calth Shipyards",
+          "owner": "necrons"
+        },
+        {
+          "id": "cal-03",
+          "code": "CAL-03",
+          "name": "Eastern Caverns",
+          "owner": "necrons"
+        },
+        {
+          "id": "cal-04",
+          "code": "CAL-04",
+          "name": "Defence Grid Primus",
+          "owner": "necrons"
+        }
+      ]
+    },
+    {
+      "id": "talassar",
+      "name": "Talassar",
+      "system": "Ultramar",
+      "description": "An ocean world of naval anchorages and island settlements, where the deep waters hide more than fleets.",
+      "x": 1409,
+      "y": 386,
+      "radius": 68,
+      "territories": [
+        {
+          "id": "tas-01",
+          "code": "TAS-01",
+          "name": "Naval Anchorage",
+          "owner": "aeldari"
+        },
+        {
+          "id": "tas-02",
+          "code": "TAS-02",
+          "name": "Oceanic Settlements",
+          "owner": "aeldari"
+        },
+        {
+          "id": "tas-03",
+          "code": "TAS-03",
+          "name": "Abyssal Depths",
+          "owner": "aeldari"
+        },
+        {
+          "id": "tas-04",
+          "code": "TAS-04",
+          "name": "Coastal Defence Grid",
+          "owner": "aeldari"
+        }
+      ]
+    },
+    {
+      "id": "konor",
+      "name": "Konor",
+      "system": "Ultramar",
+      "description": "An industrial world of forge complexes, research districts and orbital foundries.",
+      "x": 1176,
+      "y": 791,
+      "radius": 68,
+      "territories": [
+        {
+          "id": "kon-01",
+          "code": "KON-01",
+          "name": "Forge Complex Alpha",
+          "owner": "votann"
+        },
+        {
+          "id": "kon-02",
+          "code": "KON-02",
+          "name": "Research District",
+          "owner": "votann"
+        },
+        {
+          "id": "kon-03",
+          "code": "KON-03",
+          "name": "Industrial Wastes",
+          "owner": "votann"
+        },
+        {
+          "id": "kon-04",
+          "code": "KON-04",
+          "name": "Orbital Foundries",
+          "owner": "votann"
+        }
+      ]
+    },
+    {
+      "id": "iax",
+      "name": "Iax",
+      "system": "Ultramar",
+      "description": "A garden world of farmland and quiet settlements, watched over from orbit.",
+      "x": 424,
+      "y": 791,
+      "radius": 68,
+      "territories": [
+        {
+          "id": "iax-01",
+          "code": "IAX-01",
+          "name": "Garden District",
+          "owner": "tyranids"
+        },
+        {
+          "id": "iax-02",
+          "code": "IAX-02",
+          "name": "Agricultural Plains",
+          "owner": "tyranids"
+        },
+        {
+          "id": "iax-03",
+          "code": "IAX-03",
+          "name": "Northern Settlements",
+          "owner": "tyranids"
+        },
+        {
+          "id": "iax-04",
+          "code": "IAX-04",
+          "name": "Orbital Station",
+          "owner": "tyranids"
+        }
+      ]
+    },
+    {
+      "id": "parmenio",
+      "name": "Parmenio",
+      "system": "Ultramar",
+      "description": "A fortress world given over to training: academies, barracks and recruitment halls.",
+      "x": 191,
+      "y": 386,
+      "radius": 68,
+      "territories": [
+        {
+          "id": "par-01",
+          "code": "PAR-01",
+          "name": "Fortress Academy",
+          "owner": "spacemarines"
+        },
+        {
+          "id": "par-02",
+          "code": "PAR-02",
+          "name": "Training Grounds",
+          "owner": "spacemarines"
+        },
+        {
+          "id": "par-03",
+          "code": "PAR-03",
+          "name": "Eastern Barracks",
+          "owner": "spacemarines"
+        },
+        {
+          "id": "par-04",
+          "code": "PAR-04",
+          "name": "Recruitment District",
+          "owner": "spacemarines"
+        }
+      ]
+    },
+    {
+      "id": "talasaprime",
+      "name": "Talasa Prime",
+      "system": "Ultramar",
+      "description": "A secretive fortress world of archives and cells, ringed by a hard outer defence.",
+      "x": 994,
+      "y": 330,
+      "radius": 56,
+      "territories": [
+        {
+          "id": "tlp-01",
+          "code": "TLP-01",
+          "name": "Inquisitorial Fortress",
+          "owner": "necrons"
+        },
+        {
+          "id": "tlp-02",
+          "code": "TLP-02",
+          "name": "Intelligence Archives",
+          "owner": "necrons"
+        },
+        {
+          "id": "tlp-03",
+          "code": "TLP-03",
+          "name": "Prison Complex",
+          "owner": "aeldari"
+        },
+        {
+          "id": "tlp-04",
+          "code": "TLP-04",
+          "name": "Outer Defence Ring",
+          "owner": "aeldari"
+        }
+      ]
+    },
+    {
+      "id": "tarentus",
+      "name": "Tarentus",
+      "system": "Ultramar",
+      "description": "A supply-world of plains and settlements, its nexus feeding the realm's campaigns.",
+      "x": 1114,
+      "y": 565,
+      "radius": 56,
+      "territories": [
+        {
+          "id": "tar-01",
+          "code": "TAR-01",
+          "name": "Primary Settlements",
+          "owner": "aeldari"
+        },
+        {
+          "id": "tar-02",
+          "code": "TAR-02",
+          "name": "Agricultural Plains",
+          "owner": "aeldari"
+        },
+        {
+          "id": "tar-03",
+          "code": "TAR-03",
+          "name": "Eastern Territories",
+          "owner": "votann"
+        },
+        {
+          "id": "tar-04",
+          "code": "TAR-04",
+          "name": "Supply Nexus",
+          "owner": "votann"
+        }
+      ]
+    },
+    {
+      "id": "quintarn",
+      "name": "Quintarn",
+      "system": "Ultramar",
+      "description": "The agricultural heartland of the realm, with industry and a planetary defence zone at its edge.",
+      "x": 800,
+      "y": 710,
+      "radius": 56,
+      "territories": [
+        {
+          "id": "qui-01",
+          "code": "QUI-01",
+          "name": "Agricultural Heartland",
+          "owner": "votann"
+        },
+        {
+          "id": "qui-02",
+          "code": "QUI-02",
+          "name": "Northern Farmlands",
+          "owner": "votann"
+        },
+        {
+          "id": "qui-03",
+          "code": "QUI-03",
+          "name": "Industrial District",
+          "owner": "tyranids"
+        },
+        {
+          "id": "qui-04",
+          "code": "QUI-04",
+          "name": "Planetary Defence Zone",
+          "owner": "tyranids"
+        }
+      ]
+    },
+    {
+      "id": "espandor",
+      "name": "Espandor",
+      "system": "Ultramar",
+      "description": "A devout world of cathedrals and pilgrim roads, guarded by bastions in the south.",
+      "x": 486,
+      "y": 565,
+      "radius": 56,
+      "territories": [
+        {
+          "id": "esp-01",
+          "code": "ESP-01",
+          "name": "Cardinal's Seat",
+          "owner": "tyranids"
+        },
+        {
+          "id": "esp-02",
+          "code": "ESP-02",
+          "name": "Ecclesiarchal District",
+          "owner": "tyranids"
+        },
+        {
+          "id": "esp-03",
+          "code": "ESP-03",
+          "name": "Pilgrim's Reach",
+          "owner": "spacemarines"
+        },
+        {
+          "id": "esp-04",
+          "code": "ESP-04",
+          "name": "Southern Bastions",
+          "owner": "spacemarines"
+        }
+      ]
+    },
+    {
+      "id": "andermung",
+      "name": "Andermung",
+      "system": "Ultramar",
+      "description": "A frontier world of hard fighting, where a gate and an ashen waste mark the edge of the front.",
+      "x": 606,
+      "y": 330,
+      "radius": 56,
+      "territories": [
+        {
+          "id": "and-01",
+          "code": "AND-01",
+          "name": "Andermung Prime",
+          "owner": "spacemarines"
+        },
+        {
+          "id": "and-02",
+          "code": "AND-02",
+          "name": "Southern Front",
+          "owner": "spacemarines"
+        },
+        {
+          "id": "and-03",
+          "code": "AND-03",
+          "name": "Krasdinor Gate",
+          "owner": "necrons"
+        },
+        {
+          "id": "and-04",
+          "code": "AND-04",
+          "name": "Ashen Expanse",
+          "owner": "necrons"
+        }
+      ]
+    },
+    {
+      "id": "macragge",
+      "name": "Macragge",
+      "system": "Ultramar",
+      "description": "The heart of Ultramar: a fortress-capital with its civitas, northern bastions and polar defences. No one holds it. Every power has landed, and the first to win a region there claims it.",
+      "x": 800,
+      "y": 500,
+      "radius": 78,
+      "territories": [
+        {
+          "id": "mac-01",
+          "code": "MAC-01",
+          "name": "Fortress of Hera",
+          "owner": null
+        },
+        {
+          "id": "mac-02",
+          "code": "MAC-02",
+          "name": "Macragge Civitas",
+          "owner": null
+        },
+        {
+          "id": "mac-03",
+          "code": "MAC-03",
+          "name": "Northern Bastions",
+          "owner": null
+        },
+        {
+          "id": "mac-04",
+          "code": "MAC-04",
+          "name": "Polar Defence Zone",
+          "owner": null
+        }
+      ]
+    }
+  ],
+  "lanes": [
+    [
+      "calth",
+      "talasaprime"
+    ],
+    [
+      "talasaprime",
+      "talassar"
+    ],
+    [
+      "talassar",
+      "tarentus"
+    ],
+    [
+      "tarentus",
+      "konor"
+    ],
+    [
+      "konor",
+      "quintarn"
+    ],
+    [
+      "quintarn",
+      "iax"
+    ],
+    [
+      "iax",
+      "espandor"
+    ],
+    [
+      "espandor",
+      "parmenio"
+    ],
+    [
+      "parmenio",
+      "andermung"
+    ],
+    [
+      "andermung",
+      "calth"
+    ],
+    [
+      "talasaprime",
+      "tarentus"
+    ],
+    [
+      "tarentus",
+      "quintarn"
+    ],
+    [
+      "quintarn",
+      "espandor"
+    ],
+    [
+      "espandor",
+      "andermung"
+    ],
+    [
+      "andermung",
+      "talasaprime"
+    ],
+    [
+      "macragge",
+      "talasaprime"
+    ],
+    [
+      "macragge",
+      "tarentus"
+    ],
+    [
+      "macragge",
+      "quintarn"
+    ],
+    [
+      "macragge",
+      "espandor"
+    ],
+    [
+      "macragge",
+      "andermung"
+    ]
+  ]
+}
