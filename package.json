@@ -1,0 +1,16 @@
+{
+  "name": "galactic-conquest",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Warhammer 40K - Galactic Conquest campaign tracker (React + Firebase, hosted on Netlify)",
+  "workspaces": ["client"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "preview": "npm run preview -w client",
+    "test": "npm run test -w client",
+    "deploy:rules": "npx --yes firebase-tools@15 deploy --only firestore:rules,firestore:indexes"
+  }
+}

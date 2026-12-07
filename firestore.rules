@@ -1,0 +1,144 @@
+rules_version = '2';
+
+// Galactic Conquest - Firestore security rules.
+//
+// Data model
+//   campaigns/{c}                 { name, ownerEmail, memberEmails[], createdAt }
+//   campaigns/{c}/world/config    { world: {...map, factions, starting owners...}, factionIds[] }
+//   campaigns/{c}/meta/counters   { battles: <number of battles recorded> }
+//   campaigns/{c}/battles/{B-0001} immutable battle records (create-only)
+//
+// Who may do what
+//   - Only signed-in users with a VERIFIED e-mail are considered at all.
+//   - Only e-mails listed in creators() may create a campaign (stops strangers squatting
+//     on your Firebase project). EDIT THAT LIST before deploying.
+//   - Members (memberEmails) can read everything and append battles.
+//   - The campaign owner can edit the member list and the world config.
+//   - Battles can never be updated or deleted by anyone.
+//
+// Not enforceable here (documented limitation): that a battle's previousOwnerId matches the
+// real current owner. Firestore rules cannot replay the battle log. The app validates this
+// before saving, serialises writers through the counter document, and re-checks the whole
+// history on load (Settings shows an integrity warning if anything disagrees).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function creators() {
+      return ['mikkel.svindborg@gmail.com'];
+    }
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function campaignPath(c) {
+      return /databases/$(database)/documents/campaigns/$(c);
+    }
+    function isMember(c) {
+      return signedIn() && myEmail() in get(campaignPath(c)).data.memberEmails;
+    }
+    // getAfter so the owner can set a campaign up in a single batch
+    function isOwner(c) {
+      return signedIn() && myEmail() == getAfter(campaignPath(c)).data.ownerEmail;
+    }
+
+    match /campaigns/{c} {
+      allow read: if signedIn() && myEmail() in resource.data.memberEmails;
+
+      allow create: if signedIn()
+        && myEmail() in creators()
+        && request.resource.data.keys().hasOnly(['name', 'ownerEmail', 'memberEmails', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.ownerEmail == myEmail()
+        && request.resource.data.memberEmails is list
+        && request.resource.data.memberEmails.size() >= 1
+        && request.resource.data.memberEmails.size() <= 20
+        && myEmail() in request.resource.data.memberEmails
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn()
+        && myEmail() == resource.data.ownerEmail
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'memberEmails'])
+        && request.resource.data.memberEmails is list
+        && request.resource.data.memberEmails.size() <= 20
+        && resource.data.ownerEmail in request.resource.data.memberEmails;
+
+      allow delete: if false;
+
+      match /world/{doc} {
+        allow read: if isMember(c);
+        // Written once while the campaign is created; the owner may fix typos later.
+        allow create, update: if isOwner(c);
+        allow delete: if false;
+      }
+
+      match /meta/{doc} {
+        allow read: if isMember(c);
+        allow create: if isOwner(c) && doc == 'counters'
+          && request.resource.data.keys().hasOnly(['battles'])
+          && request.resource.data.battles == 0;
+        // Members may only bump the counter by exactly one (done together with a battle).
+        allow update: if isMember(c) && doc == 'counters'
+          && request.resource.data.keys().hasOnly(['battles'])
+          && request.resource.data.battles == resource.data.battles + 1;
+        allow delete: if false;
+      }
+
+      match /battles/{bid} {
+        allow read: if isMember(c);
+        allow update, delete: if false;
+        allow create: if isMember(c) && validBattle(c, bid, request.resource.data);
+      }
+
+      function validBattle(c, bid, b) {
+        let counters = /databases/$(database)/documents/campaigns/$(c)/meta/counters;
+        let worldDoc = /databases/$(database)/documents/campaigns/$(c)/world/config;
+        let factionIds = get(worldDoc).data.factionIds;
+        return b.keys().hasOnly([
+            'id', 'displayId', 'date', 'attackerId', 'defenderId', 'territoryId', 'points', 'winnerId',
+            'attackerVp', 'defenderVp', 'narrative', 'previousOwnerId', 'newOwnerId',
+            'ownershipChanged', 'createdAt', 'createdBy'])
+          && b.keys().hasAll([
+            'id', 'displayId', 'date', 'attackerId', 'defenderId', 'territoryId', 'points', 'winnerId',
+            'attackerVp', 'defenderVp', 'narrative', 'previousOwnerId', 'newOwnerId',
+            'ownershipChanged', 'createdAt', 'createdBy'])
+          // sequence: this battle is the next one and the counter is bumped in the same write
+          && b.id is int
+          && b.id == get(counters).data.battles + 1
+          && b.id == getAfter(counters).data.battles
+          && bid == b.displayId
+          && b.createdAt == request.time
+          && b.createdBy == myEmail()
+          // shape
+          && b.date is string && b.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && b.points is int && b.points >= 100 && b.points <= 10000
+          && (b.attackerVp == null || (b.attackerVp is int && b.attackerVp >= 0 && b.attackerVp <= 9999))
+          && (b.defenderVp == null || (b.defenderVp is int && b.defenderVp >= 0 && b.defenderVp <= 9999))
+          && (b.narrative == null || (b.narrative is string && b.narrative.size() <= 4000))
+          && b.territoryId is string && b.territoryId.size() > 0 && b.territoryId.size() <= 40
+          // factions
+          && b.attackerId in factionIds && b.defenderId in factionIds
+          && b.attackerId != b.defenderId
+          && (b.winnerId == b.attackerId || b.winnerId == b.defenderId)
+          // outcome follows the conquest rules
+          && b.ownershipChanged is bool
+          && (
+            // contested territory: the winner claims it
+            (b.previousOwnerId == null && b.newOwnerId == b.winnerId && b.ownershipChanged == true)
+            // owned territory, attacker wins: transfers to the attacker
+            || (b.previousOwnerId != null && b.previousOwnerId == b.defenderId
+                && b.winnerId == b.attackerId && b.newOwnerId == b.attackerId && b.ownershipChanged == true)
+            // owned territory, defender wins: unchanged
+            || (b.previousOwnerId != null && b.previousOwnerId == b.defenderId
+                && b.winnerId == b.defenderId && b.newOwnerId == b.defenderId && b.ownershipChanged == false)
+          );
+      }
+    }
+  }
+}
